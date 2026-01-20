@@ -1,0 +1,45 @@
+# 太阳耀斑预测模型配置 (CSV+NetCDF版本)
+
+data:
+  # CSV索引文件
+  train_csv: data/labels/train.csv        # 训练集索引
+  val_csv: data/labels/val.csv            # 验证集索引
+  test_csv: data/labels/test.csv          # 测试集索引
+  
+  # NC文件根目录 (如果CSV中是相对路径，会以此为根)
+  nc_root_dir: 
+  
+  # 数据加载参数
+  num_timesteps: 4            # 4个时间步
+  in_channels: 13             # 13个物理通道 (根据实际NC文件调整)
+  num_workers: 0              # 数据加载进程
+  pin_memory: false            # 锁定内存
+
+model:
+  type: 'conv3d_resnet'       # Conv3D + ResNet50
+  pretrained: true            # 使用预训练权重
+  dropout_rate: 0.3
+  aggregation: 'attention'    # concat, average, attention
+
+training:
+  batch_size: 2   
+  gradient_accumulation_steps: 4  # 相当于batch_size=8但省显存            # 批大小
+  num_epochs: 50              # 总epoch数
+  learning_rate: 0.0001       # 初始学习率
+  weight_decay: 0.0001        # L2正则化
+  optimizer: adam             # adam 或 sgd
+  early_stopping_patience: 5  # 早停耐心值ss
+
+freezing:
+  freeze_backbone: true       # 冻结预训练backbone
+  freeze_until_epoch: 20      # 在第20个epoch后解冻
+
+logging:
+  log_dir: ./results/logs
+  checkpoint_dir: ./results/checkpoints
+  save_frequency: 5           # 每5个epoch保存一次
+  tensorboard: true
+
+device:
+  use_cuda: true
+  device_id: 0

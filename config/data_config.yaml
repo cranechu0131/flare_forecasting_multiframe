@@ -1,0 +1,21 @@
+netcdf:
+  variables:
+    - "BX"
+    - "BY"
+    - "BZ"
+    - "B"
+    - "ABSFLUX"
+    - "LL"
+    - "NN"
+    - "AREA"
+    - "XRFLUX"
+    - "MFLUX"
+    - "MESGC"
+    - "MESGD"
+    - "MESGF"
+  
+  label_var: "flare_class"
+  
+  normalization:
+    method: "zscore"
+    per_variable: true
